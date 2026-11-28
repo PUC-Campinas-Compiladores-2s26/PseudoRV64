@@ -61,7 +61,7 @@ def catalogue():
     rules.append(
         Rule(
             name="literal_imm12",
-            result=imm12,
+            result=IMM12,
             pattern=Pattern(
                 predicate=imm12
             ),
@@ -149,6 +149,93 @@ def catalogue():
             ),
             cost=1,
             action="emitir_resto"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="neagacao_aritmetica",
+            result=REG,
+            pattern=Pattern(
+                kind=UnaryExpr,
+                operator=UnaryOperator.NEGATE,
+                children=(Need(REG),)
+            ),
+            cost=1,
+            action="emitir_negacao_aritmetica"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="soma_imediato_direita",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.ADD,
+                children=(Need(REG), Need(IMM12))
+            ),
+            cost=1,
+            action="emitir_soma_imediato_direita"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="soma_imediato_esquerda",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.ADD,
+                children=(Need(IMM12), Need(REG))
+            ),
+            cost=1,
+            action="emitir_soma_imediato_esquerda"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="subtracao_imediato",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.SUBTRACT,
+                children=(
+                    Need(REG),
+                    Pattern(predicate=neg_imm12)
+                )
+            ),
+            cost=1,
+            action="emitir_subtracao_imediato"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="multiplicacao_pow2_direita",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.MULTIPLY,
+                children=(Need(REG), Need(POW2))
+            ),
+            cost=1,
+            action="emitir_multiplicacao_pow2_direita"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="multiplicacao_pow2_esquerda",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.MULTIPLY,
+                children=(Need(POW2), Need(REG))
+            ),
+            cost=1,
+            action="emitir_multiplicacao_pow2_esquerda"
         )
     )
 
