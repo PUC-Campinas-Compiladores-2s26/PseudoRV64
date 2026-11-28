@@ -82,4 +82,74 @@ def catalogue():
         )
     )
 
+    rules.append(
+        Rule(
+            name="soma",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.ADD,
+                children=TWO_REGS
+            ),
+            cost=1,
+            action="emitir_soma"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="subtracao",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.SUBTRACT,
+                children=TWO_REGS
+            ),
+            cost=1,
+            action="emitir_subtracao"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="multiplicacao",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.MULTIPLY,
+                children=TWO_REGS
+            ),
+            cost=1,
+            action="emitir_multiplicacao"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="divisao",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.DIVIDE,
+                children=TWO_REGS
+            ),
+            cost=1,
+            action="emitir_divisao"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="resto",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.REMAINDER,
+                children=TWO_REGS
+            ),
+            cost=1,
+            action="emitir_resto"
+        )
+    )
+
     return rules
