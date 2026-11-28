@@ -20,5 +20,66 @@ TWO_REGS = (Need(REG), Need(REG))
 TWO_CONDS = (Need(COND), Need(COND))
 
 def catalogue():
-    """Codifique o catálogo do enunciado com Rule e Pattern."""
-    raise NotImplementedError("implemente o catálogo")
+    rules = [];
+
+    rules.append(
+        Rule(
+            name="literal_inteiro",
+            result=REG,
+            pattern=Pattern(
+                predicate=is_signed_literal
+            ),
+            cost=1,
+            action="emitir_literal_inteiro"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="literal_booleano",
+            result=REG,
+            pattern=Pattern(
+                BoolLiteral
+            ),
+            cost=1,
+            action="emitir_literal_booleano"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="identificador",
+            result=REG,
+            pattern=Pattern(
+                IdentifierExpr
+            ),
+            cost=0,
+            action="emitir_identificador"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="literal_imm12",
+            result=imm12,
+            pattern=Pattern(
+                predicate=imm12
+            ),
+            cost=0,
+            action="emitir_imm12"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="literal_pow2",
+            result=POW2,
+            pattern=Pattern(
+                predicate=pow2
+            ),
+            cost=0,
+            action="emitir_pow2"
+        )
+    )
+
+    return rules
