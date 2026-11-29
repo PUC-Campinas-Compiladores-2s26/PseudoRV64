@@ -441,7 +441,7 @@ def catalogue():
             result=COND,
             pattern=Pattern(
                 kind=BinaryExpr,
-                operator=BinaryOperator.AND,
+                operator=BinaryOperator.LOGICAL_AND,
                 children=TWO_CONDS
             ),
             cost=0,
@@ -455,7 +455,7 @@ def catalogue():
             result=COND,
             pattern=Pattern(
                 kind=BinaryExpr,
-                operator=BinaryOperator.OR,
+                operator=BinaryOperator.LOGICAL_OR,
                 children=TWO_CONDS
             ),
             cost=0,
@@ -469,7 +469,7 @@ def catalogue():
             result=REG,
             pattern=Pattern(
                 kind=BinaryExpr,
-                operator=BinaryOperator.AND,
+                operator=BinaryOperator.LOGICAL_AND,
                 children=TWO_CONDS
             ),
             cost=3,
@@ -483,7 +483,7 @@ def catalogue():
             result=REG,
             pattern=Pattern(
                 kind=BinaryExpr,
-                operator=BinaryOperator.OR,
+                operator=BinaryOperator.LOGICAL_OR,
                 children=TWO_CONDS
             ),
             cost=3,
