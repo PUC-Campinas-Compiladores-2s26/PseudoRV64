@@ -407,4 +407,152 @@ def catalogue():
         )
     )
 
+    rules.append(
+        Rule(
+            name="negacao_logica_reg",
+            result=REG,
+            pattern=Pattern(
+                kind=UnaryExpr,
+                operator=UnaryOperator.NOT,
+                children=(Need(REG),)
+            ),
+            cost=1,
+            action="emitir_negacao_logica_reg"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="negacao_logica_cond",
+            result=COND,
+            pattern=Pattern(
+                kind=UnaryExpr,
+                operator=UnaryOperator.NOT,
+                children=(Need(COND),)
+            ),
+            cost=0,
+            action="emitir_negacao_logica_cond"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="e_cond",
+            result=COND,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.AND,
+                children=TWO_CONDS
+            ),
+            cost=0,
+            action="emitir_e_cond"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="ou_cond",
+            result=COND,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.OR,
+                children=TWO_CONDS
+            ),
+            cost=0,
+            action="emitir_ou_cond"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="e_reg",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.AND,
+                children=TWO_CONDS
+            ),
+            cost=3,
+            action="emitir_e_reg"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="ou_reg",
+            result=REG,
+            pattern=Pattern(
+                kind=BinaryExpr,
+                operator=BinaryOperator.OR,
+                children=TWO_CONDS
+            ),
+            cost=3,
+            action="emitir_ou_reg"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="literal_booleano_cond",
+            result=COND,
+            pattern=Pattern(BoolLiteral),
+            cost=1,
+            action="emitir_literal_booleano_cond"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="identificador_cond",
+            result=COND,
+            pattern=Pattern(
+                kind=IdentifierExpr,
+                predicate=is_bool
+            ),
+            cost=2,
+            action="emitir_identificador_cond"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="chamada_reg",
+            result=REG,
+            pattern=Pattern(
+                kind=CallExpr,
+                children=(Args(REG),),
+                predicate=returns_value
+            ),
+            cost=1,
+            action="emitir_chamada_reg"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="chamada_effect",
+            result=EFFECT,
+            pattern=Pattern(
+                kind=CallExpr,
+                children=(Args(REG),)
+            ),
+            cost=1,
+            action="emitir_chamada_effect"
+        )
+    )
+
+    rules.append(
+        Rule(
+            name="chamada_cond",
+            result=COND,
+            pattern=Pattern(
+                kind=CallExpr,
+                children=(Args(REG),),
+                predicate=is_bool
+            ),
+            cost=3,
+            action="emitir_chamada_cond"
+        )
+    )
+
     return rules
